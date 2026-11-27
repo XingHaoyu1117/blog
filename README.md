@@ -66,6 +66,8 @@ DOC / DOCX / XLS / XLSX / PPT / PPTX
 
 # 🔐 后台管理
 
+旧版静态入口 `admin.html` 现在只会跳转到 `/admin/login.php`。旧版浏览器端演示登录和发布功能已移除；实际管理必须使用 PHP Session 后台，不再存在写死在前端代码中的演示密码。
+
 后台采用 PHP Session 登录，并对同一来源 IP 实施持久化失败次数限制（10 分钟窗口内最多 5 次）：
 
 ```text
@@ -233,6 +235,7 @@ config.php
 [x] Upload Script Execution Protection
 [x] Admin Login Rate Limiting
 [x] Article View Deduplication
+[x] Remove Legacy Client-Side Admin Demo
 ```
 
 计划功能：
