@@ -89,6 +89,8 @@ Default single-file upload limit: `100 MB`.
 
 # 🔐 Admin Panel
 
+The legacy static `admin.html` entry now redirects to `/admin/login.php`. Its browser-only demo login and publishing controls have been removed. All real administration must use the PHP Session backend; no demo password is embedded in frontend JavaScript.
+
 The admin panel uses PHP sessions and persistent per-IP login throttling (up to five failed attempts in a ten-minute window).
 
 ```text
@@ -264,6 +266,7 @@ Current version:
 [x] PHP 7.0 Syntax Compatibility Pass
 [x] JSON File Locking
 [x] Upload Script Execution Protection
+[x] Remove Legacy Client-Side Admin Demo
 ```
 
 Planned features:
