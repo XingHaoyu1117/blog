@@ -7,12 +7,14 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_set_cookie_params(0, '/', '', $isHttps, true);
     session_start();
 
-    // PHP 7.0 does not expose SameSite through session_set_cookie_params().
+    // PHP 7.0 cannot set SameSite through session_set_cookie_params().
+    // Replace PHP's default cookie header instead of emitting a duplicate cookie.
     $cookie = session_name() . '=' . session_id() . '; Path=/; HttpOnly; SameSite=Lax';
     if ($isHttps) {
         $cookie .= '; Secure';
     }
-    header('Set-Cookie: ' . $cookie, false);
+    header_remove('Set-Cookie');
+    header('Set-Cookie: ' . $cookie, true);
 }
 
 header('X-Content-Type-Options: nosniff');
